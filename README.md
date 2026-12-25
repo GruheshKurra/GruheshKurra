@@ -26,7 +26,7 @@ I'm looking for funded PhD positions in NLP and language models, and for NLP res
 | Repository | What it is |
 |---|---|
 | [MANCE-NLP](https://github.com/GruheshKurra/MANCE-NLP) | *Published paper.* Character-level word representations. Seeded re-implementation of my IEEE paper, with configs and per-run results |
-| [nanojev](https://github.com/GruheshKurra/nanojev) | *Pre-registered study.* When does a small encoder learn to follow a changed rule? A pre-registered study that stopped at its feasibility gate |
+| [nanoJev](https://github.com/GruheshKurra/nanojev) | *NLP research.* I trained a 17M-parameter encoder from scratch and tested how pretraining affects decision accuracy and written rule following. |
 | [bit-index-encoding-research-](https://github.com/GruheshKurra/bit-index-encoding-research-) | *Preprint.* BIE: a compact storage format for pruned neural network weights, with kernels and a full evaluation |
 | [radar_deepfake](https://github.com/GruheshKurra/radar_deepfake) | *Conference paper.* Code, checkpoint and data audit for my IEEE NEPCON 2026 paper |
 | [awesome-ai-roadmaps](https://github.com/GruheshKurra/awesome-ai-roadmaps) | *Open-source learning resource.* Free roadmaps for learning AI from YouTube videos and GitHub repos, in order ([site](https://gruheshkurra.github.io/awesome-ai-roadmaps/)) |
@@ -61,8 +61,12 @@ A redesign of Prism Tuning that I designed and ran in October 2026. Each learned
 
 <img src="assets/projects/prism-mcl-ci.svg" width="720" alt="Both Prism-MCL variants have 95% confidence intervals that include zero" />
 
-**[nanoJev](https://github.com/GruheshKurra/nanojev): when does a small encoder learn to follow a changed rule?** · *stopped at the feasibility gate, negative result*<br/>
-A pre-registered study of whether more pretraining helps a 17M-parameter encoder follow rules that change (a refund limit moves, so the answer should flip). Before comparing my own checkpoints, a pretrained control had to pass a rule-following gate. It failed twice (pair accuracy 0.000, then 0.025 after adding rule training, against 0.25 chance), so the main study never ran. The repo records what ran, what didn't and why.
+**[nanoJev](https://github.com/GruheshKurra/nanojev) · A 17M-parameter text encoder trained from scratch**<br/>
+I built a ModernBERT-style encoder in PyTorch and pretrained it on **1 billion tokens**. On Typed Decisions, validation accuracy rose from **59.6% to 70.3%** across three fine-tuning seeds. Ettin has the same architecture and reached **76.9%** after pretraining on roughly **2 trillion tokens**.
+
+I also tested whether changing a written rule changed the model’s answer. With the original question wording, nanoJev got both answers right in just 1.1% of pairs after standard fine-tuning.
+
+[Architecture and experiments](https://blogs.gruheshkurra.com/nlp/nanojev/) · [Benchmarks from all 18 runs](https://github.com/GruheshKurra/nanojev/tree/main/benchmarks)
 
 **OrbitOps: reliability for satellite onboard AI** · *first place, Global Challenge Lab 2026*<br/>
 In Imperial's 14-day Global Challenge Lab, with over 1,000 students, my five-person team designed fault injection before launch, known-answer probes in orbit to catch silent degradation, and rollback to a clean copy of the model. I led the AI work and technical strategy.
@@ -112,7 +116,7 @@ In Imperial's 14-day Global Challenge Lab, with over 1,000 students, my five-per
 ## News
 
 - **Dec 2026:** Presented Dual-Stream at IEEE NEPCON 2026.
-- **Dec 2026:** Stopped nanoJev at its pre-registered feasibility gate and published the negative result.
+- **Dec 2026:** Published [nanoJev](https://github.com/GruheshKurra/nanojev), including the pretraining results and written-rule experiments.
 - **Oct 2026:** Tested a redesigned Prism Tuning in pre-registered GPU experiments. No significant gain, and I have a hypothesis why.
 - **Oct 2026:** Version 2 of [BIE](https://doi.org/10.5281/zenodo.17217217) on Zenodo, with a new storage format and a full measured evaluation.
 - **Sep 2026:** Started the MSc in Computing (AI and Machine Learning) at Imperial College London.
