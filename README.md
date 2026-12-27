@@ -41,7 +41,7 @@ I'm looking for funded PhD positions in NLP and language models, and for NLP res
 </tr>
 <tr>
 <td width="200" valign="top"><img src="assets/projects/thumb-prism.svg" width="190" alt="" /></td>
-<td valign="top"><b>Prism Tuning: Repulsion-Trained Seed Embeddings in a Frozen Transformer for Non-Redundant Generation</b><br/><b>Gruhesh Sri Sai Karthik Kurra</b><br/><i>Preprint · 2026</i><br/>Only K seed vectors are trained. They are added to the input embeddings of a frozen transformer and pushed apart by a repulsion loss, so that one prompt can give K different answers in one batched pass, with no filtering. The paper gives the method and formulation only; the follow-up experiments are below.</td>
+<td valign="top"><b><a href="https://doi.org/10.5281/zenodo.24345495">Prism Tuning: Repulsion-Trained Seed Embeddings in a Frozen Transformer for Non-Redundant Generation</a></b><br/><b>Gruhesh Sri Sai Karthik Kurra</b><br/><i>Zenodo preprint · 18 November 2026 · Restricted files</i><br/>I proposed adding a different learned vector to each copy of a prompt so a frozen Transformer could generate several answers in one pass. The proposed loss pushes the hidden representations apart. The preprint describes the method without testing it.<br/><a href="https://doi.org/10.5281/zenodo.24345495">Zenodo record</a> · <a href="#research-projects">Follow-up experiment</a></td>
 </tr>
 <tr>
 <td width="200" valign="top"><img src="assets/projects/thumb-bie.svg" width="190" alt="" /></td>
@@ -52,7 +52,7 @@ I'm looking for funded PhD positions in NLP and language models, and for NLP res
 ## Research projects
 
 **Prism-MCL: steering a frozen LLM to different answers** · *completed, null result*<br/>
-A redesign of Prism Tuning that I designed and ran in October 2026. Each learned seed is trained by multiple-choice learning on one meaning class of the frozen model's own answers. I tested input-prefix seeds and per-layer attention seeds with LoRA on Qwen2.5-0.5B, with every GPU run pre-registered. On 42 held-out answer categories, no variant significantly beat tuned min-p sampling at matched quality. My main hypothesis is the training data: the model's own samples hold only about 2.5 valid answer types per 16. Code is private for now.
+I replaced the proposed repulsion loss with multiple-choice learning. On Qwen2.5-0.5B-Instruct, I compared learned input prefixes and attention seeds with LoRA against tuned min-p sampling. Across 126 prompts from 42 held-out categories, no variant significantly improved answer diversity at matched accuracy. The training data contained about 2.5 valid answer types per 16 attempts, which may have limited the gains. A separate 3B pilot stopped before held-out evaluation.
 
 <img src="assets/projects/prism-mcl-ci.svg" width="720" alt="Both Prism-MCL variants have 95% confidence intervals that include zero" />
 
@@ -61,12 +61,17 @@ I pretrained nanoJev on **1 billion tokens**. On 600 Typed Decisions validation 
 
 <img src="https://raw.githubusercontent.com/GruheshKurra/nanojev/main/benchmarks/agreement.png" width="720" alt="Mean agreement rose from 59.6% without pretraining to 70.3% at 1B tokens. Ettin-17M reached 76.9%." />
 
-I then changed a written rule while keeping the facts fixed. With the original wording, nanoJev got **50.2%** of individual decisions right but only **1.1%** of pairs.
+I then changed a written rule while keeping the facts fixed. With the original wording, nanoJev got **50.2%** of individual decisions right but only **1.1%** of pairs. In a separate experiment with one seed, training directly on rules gave **9.75%** pair accuracy on 120 development groups after 20 epochs.
 
 [Architecture and experiments](https://blogs.gruheshkurra.com/nlp/nanojev/) · [All 18 runs](https://github.com/GruheshKurra/nanojev/blob/main/benchmarks/validation.csv) · [Rule training by epoch](https://github.com/GruheshKurra/nanojev/blob/main/benchmarks/rule-pairs.png)
 
 **OrbitOps: reliability for satellite onboard AI** · *first place, Global Challenge Lab 2026*<br/>
 In Imperial's 14-day Global Challenge Lab, with over 1,000 students, my five-person team designed fault injection before launch, known-answer probes in orbit to catch silent degradation, and rollback to a clean copy of the model. I led the AI work and technical strategy.
+
+## Open-source education
+
+**[Awesome AI Roadmaps](https://gruheshkurra.github.io/awesome-ai-roadmaps/)** · [GitHub repository](https://github.com/GruheshKurra/awesome-ai-roadmaps)<br/>
+I organised free videos and code repositories into 45 learning paths. You can follow the lessons in order, try the code and track your progress on the website.
 
 ## Experience and education
 
@@ -114,6 +119,7 @@ In Imperial's 14-day Global Challenge Lab, with over 1,000 students, my five-per
 
 - **Dec 2026:** Presented Dual-Stream at IEEE NEPCON 2026.
 - **Dec 2026:** Published [nanoJev](https://github.com/GruheshKurra/nanojev), including the pretraining results and written-rule experiments.
+- **Nov 2026:** Added my [Prism Tuning preprint](https://doi.org/10.5281/zenodo.24345495) to Zenodo.
 - **Oct 2026:** Tested a redesigned Prism Tuning in pre-registered GPU experiments. No significant gain, and I have a hypothesis why.
 - **Oct 2026:** Version 2 of [BIE](https://doi.org/10.5281/zenodo.17217217) on Zenodo, with a new storage format and a full measured evaluation.
 - **Sep 2026:** Started the MSc in Computing (AI and Machine Learning) at Imperial College London.
