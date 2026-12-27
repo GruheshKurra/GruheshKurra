@@ -1,15 +1,9 @@
-<table>
-<tr>
-<td width="200" valign="middle"><img src="assets/profile-2026.webp" width="180" alt="Gruhesh Sri Sai Karthik Kurra" /></td>
-<td valign="middle">
-<h1>Gruhesh Sri Sai Karthik Kurra</h1>
+# Gruhesh Sri Sai Karthik Kurra
+
 MSc Computing (AI and Machine Learning) · <a href="https://www.imperial.ac.uk/computing">Imperial College London</a><br/>
 NLP · NLP with reinforcement learning · new LLM architectures<br/><br/>
 <a href="mailto:gk326@ic.ac.uk"><img src="assets/icons/email.svg" width="36" height="36" alt="Email" title="Email" /></a> <a href="https://gruheshkurra.com/assets/Resume.pdf"><img src="assets/icons/cv.svg" width="36" height="36" alt="CV" title="CV" /></a> <a href="https://scholar.google.com/citations?user=dwY966oAAAAJ"><img src="assets/icons/scholar.svg" width="36" height="36" alt="Google Scholar" title="Google Scholar" /></a> <a href="https://orcid.org/0009-0002-0558-2882"><img src="assets/icons/orcid.svg" width="36" height="36" alt="ORCID" title="ORCID" /></a> <a href="https://www.linkedin.com/in/gruheshkurra/"><img src="assets/icons/linkedin.svg" width="36" height="36" alt="LinkedIn" title="LinkedIn" /></a> <a href="https://blogs.gruheshkurra.com"><img src="assets/icons/blog.svg" width="36" height="36" alt="Blog" title="Blog" /></a><br/>
 <a href="https://gruheshkurra.com">gruheshkurra.com</a>
-</td>
-</tr>
-</table>
 
 I'm an MSc student at Imperial College London working on **language models**. My main interests are:
 
@@ -36,7 +30,10 @@ I'm looking for funded PhD positions in NLP and language models, and for NLP res
 <table>
 <tr>
 <td width="200" valign="top"><img src="assets/projects/thumb-mance.svg" width="190" alt="" /></td>
-<td valign="top"><b><a href="https://ieeexplore.ieee.org/document/11580466">Morphology-Aware Nested Character Embeddings for Word Representation</a></b><br/><b>Gruhesh Sri Sai Karthik Kurra</b>, Chandanasree Moparthi, Prathipati Manish Chowdary, Pavan Kumar Pagadala<br/><i>IEEE ICCCMLA 2025 · Published in IEEE Xplore</i><br/>A character-level Transformer builds every word from its characters. Related forms share part of their representation, and unseen words still get a vector. In a seeded re-implementation (MANCE over 3 seeds, the baseline over 1) it beats word embeddings by 14.9 F1 points on German NER (63.0 vs 48.2) and is on par on English topic classification.<br/><a href="https://ieeexplore.ieee.org/document/11580466">Paper</a> · <a href="https://github.com/GruheshKurra/MANCE-NLP">Code</a> · <a href="https://github.com/GruheshKurra/MANCE-NLP/blob/main/experiments/RESULTS.md">Results</a></td>
+<td valign="top"><b><a href="https://ieeexplore.ieee.org/document/11580466">Morphology-Aware Nested Character Embeddings for Word Representation</a></b><br/><b>Gruhesh Sri Sai Karthik Kurra</b>, Chandanasree Moparthi, Prathipati Manish Chowdary, Pavan Kumar Pagadala<br/><i>IEEE ICCCMLA 2025 · Published in IEEE Xplore</i><br/>A character-level Transformer builds every word from its characters. Related forms share part of their representation, and unseen words still get a vector. In a seeded re-implementation (MANCE over 3 seeds, the baseline over 1) it beats word embeddings by 14.9 F1 points on German NER (63.0 vs 48.2) and is on par on English topic classification.<br/><a href="https://ieeexplore.ieee.org/document/11580466">Paper</a> · <a href="https://github.com/GruheshKurra/MANCE-NLP">Code</a> · <a href="https://github.com/GruheshKurra/MANCE-NLP/blob/main/experiments/RESULTS.md">Results</a>
+<br/>
+<img src="assets/projects/mance-results.svg" width="100%" alt="MANCE against a word-embedding baseline on AG News, DBpedia and GermEval 2014" />
+</td>
 </tr>
 <tr>
 <td width="200" valign="top"><img src="assets/projects/thumb-dualstream.svg" width="190" alt="" /></td>
@@ -51,8 +48,6 @@ I'm looking for funded PhD positions in NLP and language models, and for NLP res
 <td valign="top"><b><a href="https://doi.org/10.5281/zenodo.17217217">BIE: Bit-Index Encoding of Sparse Neural Network Weights</a></b><br/><b>Gruhesh Sri Sai Karthik Kurra</b><br/><i>Zenodo preprint · Version 2, October 2026</i><br/>A storage format for pruned weights. The gaps between non-zeros are Golomb-Rice coded and the values are 8-bit codes stored as bitplanes. At 95% sparsity it is 44.5× smaller than float32 at 0.6% error, against 25.7× for CSR with the same values. Below about 50% sparsity it is no smaller than dense int8. These are storage and reconstruction results; I have not shown a smaller model that keeps its accuracy.<br/><a href="https://doi.org/10.5281/zenodo.17217217">Paper</a> · <a href="https://github.com/GruheshKurra/bit-index-encoding-research-">Code</a> · <a href="https://github.com/GruheshKurra/bit-index-encoding-research-/blob/main/experiments/RESULTS.md">Results</a></td>
 </tr>
 </table>
-
-<img src="assets/projects/mance-results.svg" width="720" alt="MANCE against a word-embedding baseline on AG News, DBpedia and GermEval 2014" />
 
 ## Research projects
 
