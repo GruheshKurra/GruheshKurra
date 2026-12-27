@@ -62,11 +62,13 @@ A redesign of Prism Tuning that I designed and ran in October 2026. Each learned
 <img src="assets/projects/prism-mcl-ci.svg" width="720" alt="Both Prism-MCL variants have 95% confidence intervals that include zero" />
 
 **[nanoJev](https://github.com/GruheshKurra/nanojev) · A 17M-parameter text encoder trained from scratch**<br/>
-I built a ModernBERT-style encoder in PyTorch and pretrained it on **1 billion tokens**. On Typed Decisions, validation accuracy rose from **59.6% to 70.3%** across three fine-tuning seeds. Ettin has the same architecture and reached **76.9%** after pretraining on roughly **2 trillion tokens**.
+I pretrained nanoJev on **1 billion tokens**. On 600 Typed Decisions validation questions, agreement with the teacher rose from **59.6% to 70.3%**. Each dot is one fine-tuning run. The horizontal marks show the mean across three seeds.
 
-I also tested whether changing a written rule changed the model’s answer. With the original question wording, nanoJev got both answers right in just 1.1% of pairs after standard fine-tuning.
+<img src="https://raw.githubusercontent.com/GruheshKurra/nanojev/main/benchmarks/agreement.png" width="720" alt="Mean agreement rose from 59.6% without pretraining to 70.3% at 1B tokens. Ettin-17M reached 76.9%." />
 
-[Architecture and experiments](https://blogs.gruheshkurra.com/nlp/nanojev/) · [Benchmarks from all 18 runs](https://github.com/GruheshKurra/nanojev/tree/main/benchmarks)
+I then changed a written rule while keeping the facts fixed. With the original wording, nanoJev got **50.2%** of individual decisions right but only **1.1%** of pairs.
+
+[Architecture and experiments](https://blogs.gruheshkurra.com/nlp/nanojev/) · [All 18 runs](https://github.com/GruheshKurra/nanojev/blob/main/benchmarks/validation.csv) · [Rule training by epoch](https://github.com/GruheshKurra/nanojev/blob/main/benchmarks/rule-pairs.png)
 
 **OrbitOps: reliability for satellite onboard AI** · *first place, Global Challenge Lab 2026*<br/>
 In Imperial's 14-day Global Challenge Lab, with over 1,000 students, my five-person team designed fault injection before launch, known-answer probes in orbit to catch silent degradation, and rollback to a clean copy of the model. I led the AI work and technical strategy.
